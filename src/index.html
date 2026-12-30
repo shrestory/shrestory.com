@@ -1,20 +1,30 @@
 <!doctype html>
-<html lang="en" data-theme="geeth">
+<html lang="en-US" data-theme="jadeplane">
 <head>
   <meta charset="utf-8">
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fcfefd" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12221e" media="(prefers-color-scheme: dark)">
+  <meta name="application-name" content="Shrestory">
+  <meta name="format-detection" content="telephone=no">
 
-  <!-- Each page sets its own title, description and link preview with seo(), see src/app/shared/seo.ts -->
-  <title>shrestory.com</title>
-  <meta name="description" content="Welcome to shrestory.com.">
+  <!-- Each page sets its own title, description, address, link preview and structured data, see src/app/shared/seo.ts -->
+  <title>Shrestory | House plans, contractors and your build</title>
+  <meta name="description" content="Every story of a home, in one place. Explore house plans and see how Shrestory connects the plan, the contractor and each stage of construction.">
 
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="manifest" href="site.webmanifest">
+
   <!-- Shows the visitor's saved theme from the first moment -->
   <script src="theme/head.js"></script>
 </head>
 <body>
   <app-root></app-root>
+  <!-- Without scripts: the colors of the default theme, and the text without the film -->
+  <noscript><style>:root[data-theme] { color-scheme: light; --g-accent: #0d8765; --g-second: #f2a440; --g-banner: #0f6147; --g-page: #fcfefd; --g-surface: #fff } .film .stage, .marks, .menu, geeth-theme { display: none !important } .film section, .film .say { min-height: 0 !important; padding-block: 2rem !important }</style></noscript>
 </body>
 </html>

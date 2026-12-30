@@ -1,0 +1,13 @@
+{
+  "name": "Shrestory",
+  "short_name": "Shrestory",
+  "description": "House plans, contractors and construction progress, connected in one place.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#fcfefd",
+  "theme_color": "#0a6b50",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

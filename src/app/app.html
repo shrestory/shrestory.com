@@ -1,10 +1,53 @@
-<header class="g-navbar">
-  <div class="g-container">
-    <a class="g-navbar-brand" routerLink="/">shrestory.com</a>
-    <geeth-theme></geeth-theme>
-  </div>
+<button class="skip" type="button" (click)="skip()">{{ language.t('skip') }}</button>
+<header class="top">
+  <a class="brand" routerLink="/" [attr.aria-label]="language.t('menu.home')">
+    <svg viewBox="0 0 32 32" aria-hidden="true" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect class="tile" width="32" height="32" rx="7" />
+      <path class="roof" d="M7 15.5 16 8l9 7.5" />
+      <path class="step" d="M10 19.4h12M10 24.2h12" />
+    </svg>
+    Shrestory
+  </a>
+  <button class="menu" type="button" aria-controls="pages" [attr.aria-expanded]="isOpen()" (click)="isOpen.set(!isOpen())">
+    <app-icon [name]="isOpen() ? 'close' : 'menu'" /><span>{{ language.t('menu.open') }}</span>
+  </button>
+  <nav class="pages" id="pages" [class.open]="isOpen()" [attr.aria-label]="language.t('menu.label')">
+    @for (link of menu; track link.path) {
+      <a [routerLink]="link.path" routerLinkActive="here" ariaCurrentWhenActive="page">{{ language.t('menu.' + link.key) }}</a>
+    }
+    <a class="btn" routerLink="/contact" routerLinkActive ariaCurrentWhenActive="page">{{ language.t('menu.contact') }}</a>
+  </nav>
+  <geeth-theme theme="jadeplane" label="Theme" font-folder="typefaces/"></geeth-theme>
 </header>
 
-<main>
+<main id="text" tabindex="-1">
   <router-outlet />
 </main>
+
+<footer class="bottom deep">
+  <div class="about">
+    <p class="lead">{{ language.t('footer.line') }}</p>
+    <address>
+      <strong>{{ company.name }}</strong><br />
+      {{ company.street }}<br />
+      {{ company.city }}<br />
+      <a [href]="call">{{ company.phone }}</a>
+    </address>
+  </div>
+  <nav aria-labelledby="foot-discover">
+    <h2 id="foot-discover">{{ language.t('footer.discover') }}</h2>
+    @for (link of menu.slice(0, 3); track link.path) {
+      <a [routerLink]="link.path">{{ language.t('menu.' + link.key) }}</a>
+    }
+  </nav>
+  <nav aria-labelledby="foot-company">
+    <h2 id="foot-company">{{ language.t('footer.company') }}</h2>
+    <a routerLink="/about">{{ language.t('menu.about') }}</a>
+    <a routerLink="/roadmap">{{ language.t('menu.roadmap') }}</a>
+    <a routerLink="/about" fragment="questions">{{ language.t('menu.questions') }}</a>
+    <a routerLink="/contact">{{ language.t('menu.contact') }}</a>
+    <a routerLink="/privacy">{{ language.t('menu.privacy') }}</a>
+  </nav>
+  <p class="whose note">© {{ year }} {{ company.legal }}</p>
+  <p class="wordmark" aria-hidden="true">SHRESTORY</p>
+</footer>

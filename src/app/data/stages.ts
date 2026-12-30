@@ -1,0 +1,10 @@
+/** The build of one house, as a sample of what a project keeps. The people are made up. */
+export const STAGES = [
+  { name: 'Planning', when: 'Jul 6 to Jul 31', icon: 'floor-plan', by: 'Elena Ortiz, office', room: 'Whole site', log: ['Drawings approved by the homeowners', 'Building permit filed', 'Site staked out from the first-floor plan'], done: '3 documents signed off' },
+  { name: 'Foundation', when: 'Aug 3 to Sep 11', icon: 'trowel', by: 'Marcus Webb, site lead', room: 'Foundation', log: ['Trenches dug and forms set', 'Reinforcement photographed before the pour', 'Slab poured in three parts'], done: 'The steel is on record before it disappears' },
+  { name: 'Framing', when: 'Sep 14 to Oct 23', icon: 'hammer', by: 'Marcus Webb, site lead', room: 'Whole house', log: ['First-floor walls standing', 'Second-floor deck down', 'Window openings checked against the plan'], done: 'Every opening matches the drawing' },
+  { name: 'Roofing', when: 'Oct 26 to Nov 27', icon: 'roof', by: 'Theo Lindqvist, roofer', room: 'Roof', log: ['Trusses lifted in one day', 'Sheathing finished on both slopes', 'Shingles laid from the eaves up'], done: 'The house is dry inside' },
+  { name: 'Services', when: 'Nov 30 to Jan 15', icon: 'plug', by: 'Sam Okafor, electrician', room: 'Living room', log: ['Water lines run along the first floor', 'Living room wiring finished', 'Wall photos taken before insulation'], done: 'You know what is behind every wall' },
+  { name: 'Finishing', when: 'Jan 18 to Mar 26', icon: 'ruler', by: 'Lena Fischer, finishes', room: 'Front of the house', log: ['Siding reaches the second floor', 'Porch roof on', 'Paint colors chosen for the living room'], done: 'Every choice is confirmed in the conversation' },
+  { name: 'Handover', when: 'Mar 29 to Apr 9', icon: 'key', by: 'Elena Ortiz, office', room: 'Whole house', log: ['Final inspection checklist completed', 'Punch list closed', 'Full photo record handed to the homeowners'], done: 'The keys, and the whole story' },
+];

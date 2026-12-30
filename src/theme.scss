@@ -1,0 +1,6 @@
+// What the site takes from Geeth Theme: the colors, shapes and typefaces of every theme, the panel and its icons.
+// The site starts with the theme Jadeplane. styles.scss holds what only this site has.
+@use '@geeth.io/theme/scss/config';
+@use '@geeth.io/theme/scss/themes';
+@use '@geeth.io/theme/scss/components/icons';
+@use '@geeth.io/theme/scss/components/theme-picker';

@@ -1,0 +1,120 @@
+<div class="film" appFilm (shown)="at.set($event)">
+  <div class="stage" aria-hidden="true"><canvas></canvas></div>
+  <nav class="marks" aria-label="Chapters">
+    <ul>
+      <li><a routerLink="/" fragment="start" [attr.aria-current]="at() === 0 ? 'true' : null"><span>Start</span></a></li>
+      @for (one of chapters; track one.id) {
+        <li><a routerLink="/" [fragment]="one.id" [attr.aria-current]="at() === $index + 1 ? 'true' : null"><span>{{ one.name }}</span></a></li>
+      }
+    </ul>
+  </nav>
+
+  <section class="leaf" id="start" data-shape="home" data-side="0.48">
+    <div class="say">
+      <h1>From the first floor plan to the final brick</h1>
+      <p class="lead">Every story of a home, in one place. Shrestory connects the plan, the people who build it and each day of construction.</p>
+      <div class="btns">
+        <a class="btn" routerLink="/plans">Explore house plans</a>
+        <a class="btn quiet" routerLink="/contractors">I am a contractor</a>
+      </div>
+      <p>We are building Shrestory in five stages. <a routerLink="/roadmap">See the roadmap</a></p>
+    </div>
+  </section>
+
+  @for (one of chapters; track one.id) {
+    <section
+      [class]="one.field"
+      [class.right]="$even"
+      [id]="one.id"
+      [attr.data-shape]="one.shape"
+      [attr.data-side]="$even ? -0.47 : 0.47"
+      [attr.data-lit]="one.lit ? 1 : null"
+      [attr.aria-label]="one.name"
+    >
+      <div class="say">
+        <p class="kicker">{{ one.name }} <a routerLink="/roadmap" [attr.aria-label]="one.stage + ' of the roadmap'">{{ one.stage }}</a></p>
+        <h2>{{ one.title }}</h2>
+        <p class="lead">{{ one.text }}</p>
+        @if (one.link; as link) {
+          <a class="btn" [routerLink]="link.path">{{ link.name }}</a>
+        }
+      </div>
+    </section>
+  }
+</div>
+
+<section class="band plain" aria-labelledby="walk">
+  <div class="intro">
+    <h2 id="walk">Walk through a house before it exists</h2>
+    <p class="lead">Choose a home and read it floor by floor. These are sample plans, drawn to scale from the size of every room.</p>
+  </div>
+  <app-plan-explorer />
+</section>
+
+<section class="band mist" aria-labelledby="build">
+  <div class="intro">
+    <h2 id="build">One house, seven stages</h2>
+    <p class="lead">This is what a project could remember of a build. Choose a stage to open its page. The house and the people are made up.</p>
+  </div>
+  <app-build-log />
+</section>
+
+<div class="doors">
+  <section class="leaf" aria-labelledby="owners">
+    <div>
+      <h2 id="owners">You are building a home</h2>
+      <p class="lead">See it grow, know what was decided, and never have to ask what happened this week.</p>
+      <ul class="ticks">
+        <li><app-icon name="check" />Plans you can read without training</li>
+        <li><app-icon name="check" />Contractors with finished homes to look at</li>
+        <li><app-icon name="check" />A photo record from the first day to the last</li>
+      </ul>
+    </div>
+    <a class="btn" routerLink="/homeowners">For homeowners</a>
+  </section>
+  <section class="sun" aria-labelledby="builders">
+    <div>
+      <h2 id="builders">You build them</h2>
+      <p class="lead">Requests arrive with a plan, a place and a description, so the first call is about the house.</p>
+      <ul class="ticks">
+        <li><app-icon name="check" />A profile that shows your work</li>
+        <li><app-icon name="check" />One project for the office and the crew</li>
+        <li><app-icon name="check" />Each finished home helps to win the next</li>
+      </ul>
+    </div>
+    <a class="btn" routerLink="/contractors">For contractors</a>
+  </section>
+</div>
+
+<section class="band plain" aria-labelledby="stages">
+  <div class="intro">
+    <h2 id="stages">Five stages, built in order</h2>
+    <p class="lead">Shrestory grows the way a house does: each stage carries the next. <a routerLink="/roadmap">Read the roadmap</a></p>
+  </div>
+  <ol class="floors">
+    @for (one of roadmap; track one.name) {
+      <li>
+        <span class="number" aria-hidden="true">{{ $index + 1 }}</span>
+        <h3>{{ one.name }}</h3>
+        <p>{{ one.line }}</p>
+      </li>
+    }
+  </ol>
+</section>
+
+<section class="band mist beside" aria-labelledby="asked">
+  <div class="intro">
+    <h2 id="asked">Questions people ask</h2>
+    <a class="btn quiet" routerLink="/about" fragment="questions">All questions</a>
+  </div>
+  <app-questions [count]="4" />
+</section>
+
+<section class="band leaf final" aria-labelledby="final">
+  <h2 id="final">Your home deserves a better story</h2>
+  <p class="lead">Start with a plan you like. The rest gets built on top of it.</p>
+  <div class="btns">
+    <a class="btn" routerLink="/plans">Explore house plans</a>
+    <a class="btn quiet" routerLink="/contact">Tell us what you want to build</a>
+  </div>
+</section>

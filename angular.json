@@ -32,10 +32,15 @@
                 "glob": "head.js",
                 "input": "node_modules/@geeth.io/theme/js",
                 "output": "theme"
+              },
+              {
+                "glob": "*/{LICENSE,files/*}",
+                "input": "node_modules/@geeth.io/theme/fonts",
+                "output": "typefaces"
               }
             ],
             "styles": [
-              "node_modules/@geeth.io/theme/dist/geeth-theme.min.css",
+              "src/theme.scss",
               "src/styles.scss"
             ],
             "server": "src/main.server.ts",

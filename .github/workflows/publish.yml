@@ -1,0 +1,69 @@
+# Tests, builds and publishes the website on GitHub Pages after every push to main.
+# It needs a repository secret named NPM_TOKEN that can read the private @geeth.io packages:
+# Settings > Secrets and variables > Actions > New repository secret.
+name: Publish the website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # the button "Run workflow" on the Actions page
+
+permissions:
+  contents: read
+
+# One publication at a time. One that has started is allowed to finish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          registry-url: https://registry.npmjs.org
+          # This repository is public, and its cache would hold the private packages.
+          package-manager-cache: false
+      - name: Check that the secret is there
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "$NPM_TOKEN" ]; then
+            echo "::error::Add the repository secret NPM_TOKEN: Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+      # Only this step gets the token, and packages may not run scripts in it.
+      - name: Install the packages
+        run: npm ci --ignore-scripts --no-audit --no-fund
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Test
+        run: npm test -- --watch=false
+      - name: Build
+        run: npm run build
+      - name: Check the pages for search engines
+        run: npm run check
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist/shrestory.com/browser
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v5

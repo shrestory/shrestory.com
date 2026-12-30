@@ -1,12 +1,14 @@
 {
   "name": "shrestory.com",
   "version": "0.0.0",
+  "type": "module",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build",
+    "build": "ng build && node tools/seo.ts",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "check": "geeth-seo dist/shrestory.com/browser"
   },
   "private": true,
   "packageManager": "npm@11.21.3",
